@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Vamos al cine?</title>
+    
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E❓%3C/text%3E%3C/svg%3E">
+    
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+       (function(){
+          // ⚠️ REEMPLAZA AQUÍ CON TU PUBLIC KEY REAL DE EMAILJS ⚠️
+          emailjs.init("_LTYaDMRI5sI4DdU6"); 
+       })();
+    </script>
+
+    <style>
+        /* --- ESTILOS GENERALES Y FONDOS --- */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            overflow: hidden;
+            text-align: center;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.5s ease-in-out;
+        }
+
+        .bg-backrooms {
+            background-image: url('fondo-backrooms.jpg');
+            background-color: rgba(40, 40, 10, 0.2);
+            background-blend-mode: multiply;
+        }
+
+        .bg-poolrooms {
+            background-image: url('fondo2-backrooms.jpg');
+            background-color: rgba(10, 30, 30, 0.2);
+            background-blend-mode: multiply;
+        }
+
+        .bg-pasillo {
+            background-image: url('fondo3-backrooms.jpg');
+            background-color: rgba(20, 20, 20, 0.4);
+            background-blend-mode: multiply;
+        }
+
+        /* --- CONTENEDORES DE PANTALLA --- */
+        .screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* --- TEXTOS PANTALLA 1 --- */
+        .header-container {
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin: 0;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: lowercase;
+        }
+
+        .title {
+            font-size: 6.5rem;
+            color: #e5dfcb;
+            margin: -10px 0 0 0;
+            font-weight: 700;
+            letter-spacing: -2px;
+            animation: neonGlitch 4s linear infinite; 
+        }
+
+        /* --- TEXTOS PANTALLA 2 (Poolrooms) --- */
+        .screen2-subtitle {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0 0 5px 0;
+            font-weight: 500;
+            text-transform: lowercase;
+            letter-spacing: 0.5px;
+        }
+
+        .screen2-title {
+            font-size: 3.5rem;
+            color: #e5dfcb;
+            margin: 0 0 30px 0;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .label-select {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin: 15px 0 8px 0;
+            font-weight: 400;
+            text-transform: lowercase;
+        }
+
+        /* --- TEXTOS PANTALLA 3 (Confirmación) --- */
+        .screen3-title {
+            font-size: 2.2rem;
+            color: #e5dfcb;
+            max-width: 500px;
+            line-height: 1.4;
+            margin-bottom: 35px;
+            font-weight: 500;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        /* --- COMPONENTES INTERACTIVOS BASE --- */
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            width: 100%;
+            max-width: 600px;
+            position: relative;
+            height: 60px;
+        }
+
+        button, select, input[type="date"] {
+            width: 180px;
+            height: 55px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            outline: none;
+            text-align: center;
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.2);
+            color: rgba(255, 255, 255, 0.9);
+            transition: background 0.3s, transform 0.1s;
+        }
+
+        input[type="date"], select {
+            width: 280px;
+            height: 50px;
+            padding: 0 20px;
+            font-family: inherit;
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='50' fill='%23ffffff'><polygon points='0,0 100,0 50,50'/></svg>");
+            background-repeat: no-repeat;
+            background-size: 12px;
+            background-position: calc(100% - 20px) center;
+        }
+
+        select option {
+            background-color: #1a2424;
+            color: #fff;
+        }
+
+        button:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        #btn-no { position: absolute; left: calc(50% + 20px); }
+        #btn-si { position: absolute; right: calc(50% + 20px); }
+
+        .btn-ocre {
+            background-color: #b3a648; 
+            color: #1a2424;
+            width: 280px;
+            text-transform: lowercase;
+            box-shadow: 0 4px 15px rgba(179, 166, 72, 0.3);
+        }
+        .btn-ocre:hover {
+            background-color: #c7b954;
+        }
+        
+        .margin-top-btn {
+            margin-top: 35px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes neonGlitch {
+            0%, 8%, 12%, 50%, 54%, 56%, 76%, 80%, 100% {
+                opacity: 1;
+                color: #e5dfcb;
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 20px rgba(241, 196, 15, 0.5);
+            }
+            9%, 11% { opacity: 0.3; color: #4a4639; text-shadow: none; }
+            51%, 53% { opacity: 0.7; color: #c0bba8; text-shadow: 0 0 8px rgba(241, 196, 15, 0.3); }
+            77%, 79% { opacity: 0.1; color: #302e26; text-shadow: none; }
+        }
+    </style>
+</head>
+<body class="bg-backrooms">
+
+    <div id="pantalla1" class="screen">
+        <div class="header-container">
+            <p class="subtitle">vamos a ver</p>
+            <h1 class="title">BACKROOMS</h1>
+        </div>
+        <div class="buttons-container">
+            <button id="btn-si">Si</button>
+            <button id="btn-no">No</button>
+        </div>
+    </div>
+
+    <div id="pantalla2" class="screen hidden">
+        <p class="screen2-subtitle">¿acaso dijiste que si?</p>
+        <h2 class="screen2-title">¿CUANDO ESTAS LIBRE?</h2>
+
+        <p class="label-select">selecciona un día</p>
+        <input type="date" id="input-fecha" min="2026-06-06" max="2026-06-27">
+
+        <p class="label-select">selecciona una hora</p>
+        <select id="select-hora">
+            <option value="" disabled selected hidden></option>
+            <option value="11:00 AM">11:00 AM</option>
+            <option value="12:30 PM">12:30 PM</option>
+            <option value="2:00 PM">2:00 PM</option>
+            <option value="3:30 PM">3:30 PM</option>
+            <option value="5:00 PM">5:00 PM</option>
+            <option value="6:30 PM">6:30 PM</option>
+            <option value="7:00 PM">7:00 PM</option>
+        </select>
+
+        <button id="btn-confirmar" class="btn-ocre margin-top-btn">confirmar</button>
+    </div>
+
+    <div id="pantalla3" class="screen hidden">
+        <h2 class="screen3-title">
+            Gracias por su reserva para<br><b>Backrooms</b>
+        </h2>
+        <button id="btn-calendario" class="btn-ocre">agregar a calendario</button>
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('btn-no');
+        const btnSi = document.getElementById('btn-si');
+        const pantalla1 = document.getElementById('pantalla1');
+        const pantalla2 = document.getElementById('pantalla2');
+        const pantalla3 = document.getElementById('pantalla3');
+        const bodyElement = document.body;
+        const btnConfirmar = document.getElementById('btn-confirmar');
+        const btnCalendario = document.getElementById('btn-calendario');
+
+        let fechaElegida = "";
+        let horaElegida = "";
+        let googleCalendarUrl = "";
+
+        // Lógica de escape del botón No
+        function moverBoton() {
+            const x = Math.random() * (window.innerWidth - btnNo.clientWidth - 60);
+            const y = Math.random() * (window.innerHeight - btnNo.clientHeight - 60);
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = `${x}px`;
+            btnNo.style.top = `${y}px`;
+        }
+
+        btnNo.addEventListener('mouseover', moverBoton);
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moverBoton();
+        });
+
+        // Transición a Pantalla 2
+        btnSi.addEventListener('click', () => {
+            pantalla1.classList.add('hidden');
+            pantalla2.classList.remove('hidden');
+            bodyElement.classList.remove('bg-backrooms');
+            bodyElement.classList.add('bg-poolrooms');
+        });
+
+        // Confirmar, enviar correo y procesar Google Calendar
+        btnConfirmar.addEventListener('click', () => {
+            const fechaOriginal = document.getElementById('input-fecha').value;
+            horaElegida = document.getElementById('select-hora').value;
+
+            if(!fechaOriginal || !horaElegida) {
+                alert('Por favor selecciona tanto el día como la hora antes de continuar 👁️');
+                return;
+            }
+
+            const opcionesFecha = { weekday: 'long', day: 'numeric', month: 'long' };
+            fechaElegida = new Date(fechaOriginal + 'T00:00:00').toLocaleDateString('es-ES', opcionesFecha);
+
+            // Parámetros que EmailJS leerá en tu plantilla
+            const parametrosCorreo = {
+                dia: fechaElegida,
+                hora: horaElegida
+            };
+
+            // ⚠️ REEMPLAZA ESTOS DOS TEXTOS CON TUS IDs REALES DE EMAILJS ⚠️
+            emailjs.send("service_910f7zo", "template_dw5hpvd", parametrosCorreo)
+                .then(() => {
+                    console.log("Notificación enviada con éxito 📧");
+                })
+                .catch((error) => {
+                    console.error("Error al enviar el correo:", error);
+                });
+
+            // Procesado de fechas para Google Calendar
+            let [tiempo, modificador] = horaElegida.split(' ');
+            let [horas, minutos] = tiempo.split(':');
+            if (horas === '12') horas = '00';
+            if (modificador === 'PM') horas = parseInt(horas, 10) + 12;
+            
+            const horaInicioStr = String(horas).padStart(2, '0') + minutos + "00";
+            const horaFinStr = String(parseInt(horas, 10) + 2).padStart(2, '0') + minutos + "00";
+            const fechaLimpia = fechaOriginal.replace(/-/g, '');
+            const fechaInicioISO = `${fechaLimpia}T${horaInicioStr}`;
+            const fechaFinISO = `${fechaLimpia}T${horaFinStr}`;
+
+            const titulo = encodeURIComponent("Cine: Backrooms 🎬");
+            const detalles = encodeURIComponent("Reserva confirmada. ¡No olvides llevar linterna para el nivel 0!");
+            const fechas = `${fechaInicioISO}/${fechaFinISO}`;
+
+            googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${titulo}&dates=${fechas}&details=${detalles}`;
+
+            // Transición visual a pantalla final
+            pantalla2.classList.add('hidden');
+            pantalla3.classList.remove('hidden');
+            bodyElement.classList.remove('bg-poolrooms');
+            bodyElement.classList.add('bg-pasillo');
+        });
+
+        // Botón de Google Calendar
+        btnCalendario.addEventListener('click', () => {
+            if(googleCalendarUrl) {
+                window.open(googleCalendarUrl, '_blank');
+            }
+        });
+    </script>
+</body>
+</html>
